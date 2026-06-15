@@ -12,3 +12,8 @@
   "Tag used to look for actions. Default 'action'"
   :type 'string
   :group 'Projectile-Launch)
+
+(defcustom projectile-launch-annotation "annotation"
+  "Property to specify annotations for actions, if wanted"
+  :type 'string
+  :group 'Projectile-Launch)
