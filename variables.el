@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (defgroup Projectile-Launch nil
   "Projectile launch configurations"
   :group 'convenience

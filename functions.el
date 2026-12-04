@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (defun projectile-launch/list-headings (project-file-path)
   "Return list of org-mode headings from projectile-launch-file-name in project root."
   (with-temp-buffer
