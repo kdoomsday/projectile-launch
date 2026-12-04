@@ -8,14 +8,28 @@
       (org-map-entries (lambda () (push (projectile-launch/heading-info) headings)) (concat "+" projectile-launch-tag) nil 'archive)
       (nreverse headings))))
 
+
+(defun projectile-launch/debugfun ()
+  "Test function when I need to try things"
+  (interactive)
+  (let* ((project-path (projectile-launch/find-project-file))
+         (actions (projectile-launch/list-headings project-path))
+         (action (completing-read "Action:" (map-keys actions))))
+    ;; (message "%s" (car (car (car actions))))))
+    ;; (message "%s" actions)))
+    ;; (message "%s" (map-keys actions))))
+    (message "%s" (alist-get action actions nil nil #'string-equal))))
+
+
 (defun projectile-launch/list-actions ()
-  "List all available actions in a project"
+  "List all available actions in a project.
+   This will show whatever is in the tag as extra information"
   (interactive)
   (let ((actions (projectile-launch/list-headings (projectile-launch/find-project-file))))
     (progn
       (if actions
-          (let ((completion-extra-properties '(:annotation-function (lambda (item) (projectile-launch/find-annotation item actions))))
-                (heads (map-keys actions)))
+          (let* ((completion-extra-properties '(:annotation-function (lambda (item) (projectile-launch/find-annotation item actions))))
+                 (heads (map-keys actions)))
             (completing-read "Action: " heads nil t))
         (user-error "No headings found in %s" projectile-launch-file-name)))))
 
