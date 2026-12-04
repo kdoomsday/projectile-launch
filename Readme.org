@@ -1,0 +1,4 @@
+#+TITLE: Readme
+
+Project to attempt a way to launch a project's code actions from Babel source
+blocks. Very much a work in progress.
